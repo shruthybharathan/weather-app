@@ -1,0 +1,185 @@
+/* ============================================================
+   APP STYLES — Weather App (CSS-only, no React changes)
+   Theme: #F1F7D4 · #9FCBAD · #6EADBC · #4A4466
+   ============================================================ */
+
+/* ---------- Main Card Container ---------- */
+#root > div {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-shadow:
+    0 4px 6px -1px rgba(74, 68, 102, 0.06),
+    0 20px 50px -12px rgba(74, 68, 102, 0.12);
+  animation: enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Title ---------- */
+#root > div > h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+/* ---------- Input ---------- */
+#root > div > input[type="text"] {
+  width: 100%;
+  padding: 15px 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--box);
+  border: 2px solid var(--box);
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+#root > div > input[type="text"]::placeholder {
+  color: var(--text);
+  opacity: 0.35;
+  font-weight: 400;
+}
+
+#root > div > input[type="text"]:focus {
+  border-color: var(--box);
+  background: #fff;
+}
+
+/* ---------- Button ---------- */
+#root > div > button {
+  width: 100%;
+  padding: 15px 32px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--btn);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#root > div > button:hover {
+  background: var(--text);
+}
+
+#root > div > button:active {
+  transform: scale(0.98);
+  transition-duration: 0.1s;
+}
+
+/* ---------- Result Card ---------- */
+#root > div > div {
+  width: 100%;
+  margin-top: 8px;
+  background: var(--box);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- City Name ---------- */
+#root > div > div > h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  padding: 22px 24px 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#root > div > div > h2::before {
+  content: '📍';
+  font-size: 0.9rem;
+}
+
+/* ---------- Temperature (1st row) ---------- */
+#root > div > div > p:first-of-type {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  padding: 8px 24px 6px;
+  letter-spacing: -0.5px;
+  border-top: none;
+  line-height: 1.3;
+}
+
+/* ---------- Feels Like (2nd row) ---------- */
+#root > div > div > p:nth-of-type(2) {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text);
+  opacity: 0.55;
+  padding: 0 24px 18px;
+  border-top: none;
+  margin: 0;
+  line-height: 1;
+}
+
+/* ---------- Data Rows (3rd+) ---------- */
+#root > div > div > p {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  padding: 12px 24px;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  line-height: 1.5;
+}
+
+#root > div > div > p:last-child {
+  padding-bottom: 22px;
+}
+
+/* ---------- Error / Loading text ---------- */
+#root > div > p {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.5;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 540px) {
+  #root > div {
+    padding: 36px 24px;
+    border-radius: 20px;
+  }
+  #root > div > h1 { font-size: 1.2rem; letter-spacing: 2px; }
+  #root > div > div > p:first-of-type { font-size: 2rem; }
+  #root > div > div > h2 { padding: 18px 20px 4px; }
+  #root > div > div > p { padding-left: 20px; padding-right: 20px; }
+}
+
+@media (max-width: 380px) {
+  #root { padding: 20px 12px; }
+  #root > div { padding: 28px 18px; gap: 12px; }
+  #root > div > input[type="text"],
+  #root > div > button { padding: 13px 16px; font-size: 0.85rem; }
+}
